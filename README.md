@@ -81,6 +81,61 @@ const middleware = await X402Middleware.create( {
 app.use( middleware.mcp() )
 ```
 
+### Radius Network Example
+
+Radius can be configured like any other CAIP-2 payment network when your `x402-core` build supports `eip155:723487`:
+
+```js
+const radiusMiddleware = await X402Middleware.create( {
+    x402V2ExactEvmConfiguration: {
+        contractCatalog: {
+            'sbc-radius': {
+                paymentNetworkId: 'eip155:723487',
+                address: '0x33ad9e4BD16B69B5BFdED37D8B5D9fF9aba014Fb',
+                decimals: 6,
+                domainName: 'Stable Coin',
+                domainVersion: '1'
+            }
+        },
+        paymentOptionCatalog: {
+            'radius-sbc-100': {
+                contractId: 'sbc-radius',
+                amount: '100',
+                payTo: '{{facilitator}}',
+                maxTimeoutSeconds: 300
+            }
+        },
+        restrictedCalls: [
+            {
+                method: 'tools/call',
+                name: 'premium_tool',
+                acceptedPaymentOptionIdList: [ 'radius-sbc-100' ]
+            }
+        ]
+    },
+    server: {
+        payToAddressMap: {
+            facilitator: process.env.RADIUS_PAY_TO_ADDRESS
+        },
+        providerUrlByPaymentNetworkId: {
+            'eip155:723487': 'https://rpc.radiustech.xyz'
+        },
+        facilitatorPrivateKeyByPaymentNetworkId: {
+            'eip155:723487': process.env.RADIUS_FACILITATOR_KEY
+        }
+    }
+} )
+```
+
+Radius network details:
+
+- Chain ID `723487` (`eip155:723487`)
+- RPC `https://rpc.radiustech.xyz`
+- Explorer `https://network.radiustech.xyz`
+- Default asset SBC `0x33ad9e4BD16B69B5BFdED37D8B5D9fF9aba014Fb` (6 decimals)
+- Transfer method `permit2`
+- Typical settlement costs around `$0.0001` with sub-second finality
+
 **MCP Protocol Flow:**
 
 ```

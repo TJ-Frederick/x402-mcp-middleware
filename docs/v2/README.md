@@ -533,12 +533,59 @@ facilitatorPrivateKeyByPaymentNetworkId: {
 
 The middleware automatically routes payments to the correct network based on the `accepted.network` in the payment payload.
 
+### Radius Network
+
+Radius Network is a good fit for MCP tool-call micropayments because settlement costs are typically around `$0.0001` with sub-second finality.
+
+```javascript
+const radiusConfig = {
+    contractCatalog: {
+        'sbc-radius': {
+            paymentNetworkId: 'eip155:723487',
+            address: '0x33ad9e4BD16B69B5BFdED37D8B5D9fF9aba014Fb',
+            decimals: 6,
+            domainName: 'Stable Coin',
+            domainVersion: '1'
+        }
+    },
+    paymentOptionCatalog: {
+        'radius-sbc-100': {
+            contractId: 'sbc-radius',
+            amount: '100',
+            payTo: '{{facilitator}}',
+            maxTimeoutSeconds: 300
+        }
+    }
+}
+
+const radiusServer = {
+    payToAddressMap: {
+        facilitator: process.env.RADIUS_PAY_TO_ADDRESS
+    },
+    providerUrlByPaymentNetworkId: {
+        'eip155:723487': 'https://rpc.radiustech.xyz'
+    },
+    facilitatorPrivateKeyByPaymentNetworkId: {
+        'eip155:723487': process.env.RADIUS_FACILITATOR_KEY
+    }
+}
+```
+
+Radius details:
+
+- Chain ID `723487`
+- CAIP-2 network ID `eip155:723487`
+- Explorer `https://network.radiustech.xyz`
+- Default asset SBC `0x33ad9e4BD16B69B5BFdED37D8B5D9fF9aba014Fb`
+- Transfer method `permit2`
+
 ### Network Identifier Format
 
 Network identifiers follow the CAIP-2 specification:
 - `eip155:84532` - Base Sepolia
 - `eip155:43113` - Avalanche Fuji
 - `eip155:11155111` - Ethereum Sepolia
+- `eip155:723487` - Radius Network
 
 ## Payment Flow
 

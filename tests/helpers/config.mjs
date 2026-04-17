@@ -42,7 +42,20 @@ const MOCK_CONTRACT_CATALOG = {
         decimals: 6,
         domainName: 'USD Coin',
         domainVersion: '2'
+    },
+    'sbc-radius': {
+        paymentNetworkId: 'eip155:723487',
+        address: '0x33ad9e4BD16B69B5BFdED37D8B5D9fF9aba014Fb',
+        decimals: 6,
+        domainName: 'Stable Coin',
+        domainVersion: '1'
     }
+}
+
+
+const MOCK_PROVIDER_URL_BY_PAYMENT_NETWORK_ID = {
+    'eip155:8453': 'https://base.rpc.example',
+    'eip155:723487': 'https://rpc.radiustech.xyz'
 }
 
 
@@ -72,6 +85,7 @@ export {
     MOCK_RESTRICTED_CALLS,
     MOCK_PAYMENT_REQUIRED_PAYLOAD,
     MOCK_CONTRACT_CATALOG,
+    MOCK_PROVIDER_URL_BY_PAYMENT_NETWORK_ID,
     MOCK_JSON_RPC_REQUEST,
     MOCK_JSON_RPC_NOTIFICATION
 }
